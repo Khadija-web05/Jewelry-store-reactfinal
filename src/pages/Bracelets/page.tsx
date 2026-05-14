@@ -1,6 +1,20 @@
 import Navbar from '../../components/Navbar/page'
 import Header from '../../components/Header/page'
 import Footer from '../../components/Footer/page'
+import ProductCard from '../../components/ProductCard/index'
+import PriceTable from '../../components/PriceTable/index'
+
+const products = [
+  { image: '/images/bracelet1.jpg', alt: 'Gold Bracelet',    name: 'Gold Bracelet',    price: 'Price: $220' },
+  { image: '/images/bracelet2.jpg', alt: 'Silver Bracelet',  name: 'Silver Bracelet',  price: 'Price: $140' },
+  { image: '/images/bracelet3.jpg', alt: 'Classic Bracelet', name: 'Classic Bracelet', price: 'Price: $160' },
+]
+
+const tableRows = [
+  { name: 'Gold Bracelet',    material: 'Gold',   price: '$220' },
+  { name: 'Silver Bracelet',  material: 'Silver', price: '$140' },
+  { name: 'Classic Bracelet', material: 'Mixed',  price: '$160' },
+]
 
 function Bracelets() {
   function showMessage(productName: string) {
@@ -10,65 +24,32 @@ function Bracelets() {
   return (
     <div>
       <Navbar />
-      <Header title="Bracelets Collection" subtitle="Simple and elegant bracelets for every style." />
+      <Header
+        title="Bracelets Collection"
+        subtitle="Simple and elegant bracelets for every style."
+      />
 
-      <main className="product-page">
-        <section className="product-section">
-          <div>
-            <img src="/images/bracelet1.jpg" alt="Gold Bracelet" />
-            <h3>Gold Bracelet</h3>
-            <p>Price: $220</p>
-            <button onClick={() => showMessage('Gold Bracelet')}>Buy Now</button>
-          </div>
+      <main className="p-5">
 
-          <div>
-            <img src="/images/bracelet2.jpg" alt="Silver Bracelet" />
-            <h3>Silver Bracelet</h3>
-            <p>Price: $140</p>
-            <button onClick={() => showMessage('Silver Bracelet')}>Buy Now</button>
-          </div>
-
-          <div>
-            <img src="/images/bracelet3.jpg" alt="Classic Bracelet" />
-            <h3>Classic Bracelet</h3>
-            <p>Price: $160</p>
-            <button onClick={() => showMessage('Classic Bracelet')}>Buy Now</button>
-          </div>
+        <section className="flex flex-wrap justify-center gap-5 my-9 mx-3">
+          {products.map((p) => (
+            <ProductCard
+              key={p.name}
+              image={p.image}
+              alt={p.alt}
+              name={p.name}
+              price={p.price}
+              onBuy={() => showMessage(p.name)}
+            />
+          ))}
         </section>
 
-        <h2>Bracelet Price Table</h2>
+        <PriceTable
+          heading="Bracelet Price Table"
+          columnLabel="Bracelet Name"
+          rows={tableRows}
+        />
 
-        <section className="product-section">
-          <table>
-            <thead>
-              <tr>
-                <th>Bracelet Name</th>
-                <th>Material</th>
-                <th>Price</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td>Gold Bracelet</td>
-                <td>Gold</td>
-                <td>$220</td>
-              </tr>
-
-              <tr>
-                <td>Silver Bracelet</td>
-                <td>Silver</td>
-                <td>$140</td>
-              </tr>
-
-              <tr>
-                <td>Classic Bracelet</td>
-                <td>Mixed</td>
-                <td>$160</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
       </main>
 
       <Footer />
