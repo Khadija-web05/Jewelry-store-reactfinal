@@ -22,17 +22,18 @@ function Rings() {
   }
 
   return (
-    <div>
+    <div className="min-h-screen bg-[#fff8fa] dark:bg-gray-900 transition-colors duration-300">
       <Navbar />
       <Header
         title="Rings Collection"
         subtitle="Choose beautiful rings for weddings, gifts and special events."
       />
 
-      <main className="p-5">
-
-        {/* ── Product cards ── */}
-        <section className="flex flex-wrap justify-center gap-5 my-9 mx-3">
+      <main className="max-w-5xl mx-auto px-5 py-8">
+        <h2 className="text-center text-[#5c2d36] dark:text-rose-300 text-xl font-bold mb-6">
+          Our Rings
+        </h2>
+        <section className="flex flex-wrap justify-center gap-6 mb-4">
           {products.map((p) => (
             <ProductCard
               key={p.name}
@@ -45,13 +46,11 @@ function Rings() {
           ))}
         </section>
 
-        {/* ── Price table ── */}
         <PriceTable
           heading="Ring Price Table"
           columnLabel="Ring Name"
           rows={tableRows}
         />
-
       </main>
 
       <Footer />

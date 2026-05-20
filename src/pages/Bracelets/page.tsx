@@ -22,16 +22,18 @@ function Bracelets() {
   }
 
   return (
-    <div>
+    <div className="min-h-screen bg-[#fff8fa] dark:bg-gray-900 transition-colors duration-300">
       <Navbar />
       <Header
         title="Bracelets Collection"
         subtitle="Simple and elegant bracelets for every style."
       />
 
-      <main className="p-5">
-
-        <section className="flex flex-wrap justify-center gap-5 my-9 mx-3">
+      <main className="max-w-5xl mx-auto px-5 py-8">
+        <h2 className="text-center text-[#5c2d36] dark:text-rose-300 text-xl font-bold mb-6">
+          Our Bracelets
+        </h2>
+        <section className="flex flex-wrap justify-center gap-6 mb-4">
           {products.map((p) => (
             <ProductCard
               key={p.name}
@@ -49,7 +51,6 @@ function Bracelets() {
           columnLabel="Bracelet Name"
           rows={tableRows}
         />
-
       </main>
 
       <Footer />

@@ -5,18 +5,18 @@ import Footer from '../../components/Footer/page'
 
 // ── Shared Tailwind class strings ──────────────────────────────────────────
 const cardClass =
-  'flex flex-col w-60 bg-white border border-[#d8b6bd] rounded-[10px] p-[14px] text-center hover:border-[#8b3a4a] transition-colors duration-200'
+  'flex flex-col bg-white dark:bg-gray-800 border border-[#d8b6bd] dark:border-gray-700 rounded-xl p-5 text-center hover:border-[#8b3a4a] dark:hover:border-rose-500 transition-all duration-200 shadow-sm hover:shadow-md'
 
 const btnClass =
-  'mt-auto bg-[#8b3a4a] text-white border border-[#8b3a4a] px-4 py-[10px] rounded-[6px] cursor-pointer hover:bg-[#c89b3c] hover:border-[#c89b3c] transition-colors duration-200'
+  'mt-auto bg-[#8b3a4a] text-white px-4 py-2.5 rounded-lg cursor-pointer hover:bg-[#c89b3c] transition-colors duration-200 font-semibold text-sm'
 
 const inputClass =
-  'w-full px-[9px] py-[9px] border border-[#d8b6bd] rounded-[6px] box-border focus:outline-none focus:border-[#c89b3c] mb-2'
+  'w-full px-3 py-2.5 border border-[#d8b6bd] dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 dark:text-white text-sm focus:outline-none focus:border-[#c89b3c] mb-2 transition-colors duration-200'
 
-const sectionClass = 'flex flex-wrap justify-center gap-5 my-9 mx-3'
+const sectionClass = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6'
 
-const h2Class = 'text-center text-[#5c2d36] text-xl font-semibold mt-6 mb-2'
-const h3Class = 'text-[#5c2d36] text-base font-semibold my-2'
+const h2Class = 'text-center text-[#5c2d36] dark:text-rose-300 text-xl font-bold mt-8 mb-4'
+const h3Class = 'text-[#5c2d36] dark:text-rose-300 text-base font-semibold mb-2'
 
 // ── Stock bar data ─────────────────────────────────────────────────────────
 const stockItems = [
@@ -27,9 +27,17 @@ const stockItems = [
 
 // ── Cart data ──────────────────────────────────────────────────────────────
 const cartRows = [
-  { product: 'Gold Ring',       qty: 1, price: '$200' },
-  { product: 'Silver Necklace', qty: 1, price: '$180' },
-  { product: 'Classic Bracelet',qty: 2, price: '$320' },
+  { product: 'Gold Ring',        qty: 1, price: '$200' },
+  { product: 'Silver Necklace',  qty: 1, price: '$180' },
+  { product: 'Classic Bracelet', qty: 2, price: '$320' },
+]
+
+// ── Stat cards ─────────────────────────────────────────────────────────────
+const stats = [
+  { icon: '💎', label: 'Total Products', value: '248' },
+  { icon: '📦', label: 'Orders Today',   value: '17'  },
+  { icon: '⭐', label: 'Avg Rating',     value: '4.9' },
+  { icon: '👥', label: 'Customers',      value: '1.2K' },
 ]
 
 function Dashboard() {
@@ -50,26 +58,40 @@ function Dashboard() {
 
   function searchByPrice() {
     if (priceSearch === '') {
-      alert('Please enter price.')
+      alert('Please enter a price.')
     } else {
       setPriceResult('Showing products under price: $' + priceSearch)
     }
   }
 
   return (
-    <div>
+    <div className="min-h-screen bg-[#fff8fa] dark:bg-gray-900 transition-colors duration-300">
       <Navbar />
       <Header
         title="Jewelry Store Dashboard"
         subtitle="Manage jewelry stock, cart, search and product records."
       />
 
-      <main className="p-5">
+      <main className="max-w-5xl mx-auto px-5 py-8">
+
+        {/* ── Quick Stats ── */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          {stats.map(s => (
+            <div
+              key={s.label}
+              className="bg-white dark:bg-gray-800 border border-[#d8b6bd] dark:border-gray-700 rounded-xl p-5 text-center shadow-sm"
+            >
+              <p className="text-3xl mb-1">{s.icon}</p>
+              <p className="text-2xl font-bold text-[#8b3a4a] dark:text-rose-400">{s.value}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{s.label}</p>
+            </div>
+          ))}
+        </div>
 
         {/* ── Stock Management ── */}
         <h2 className={h2Class}>Stock Management</h2>
 
-        <section className={sectionClass}>
+        <div className={sectionClass}>
           {[
             { title: 'View All Stock',   desc: 'View all rings, necklaces and bracelets.' },
             { title: 'Delete Stock',     desc: 'Remove unavailable jewelry stock.'        },
@@ -78,32 +100,37 @@ function Dashboard() {
           ].map((item) => (
             <div key={item.title} className={cardClass}>
               <h3 className={h3Class}>{item.title}</h3>
-              <p className="text-[#2b2b2b] leading-relaxed mb-2">{item.desc}</p>
+              <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-3">{item.desc}</p>
               <button className={btnClass} onClick={() => showStockAction(item.title)}>
                 Open
               </button>
             </div>
           ))}
-        </section>
+        </div>
 
         {stockActionResult && (
-          <p className="text-center text-[#5c2d36] leading-relaxed my-2">{stockActionResult}</p>
+          <div className="mb-4 px-4 py-3 bg-[#f8e8ec] dark:bg-gray-800 border border-[#d8b6bd] dark:border-gray-700 text-[#5c2d36] dark:text-rose-300 rounded-lg text-sm text-center">
+            {stockActionResult}
+          </div>
         )}
 
         {/* ── Graphical Stock View ── */}
         <h2 className={h2Class}>Graphical Stock View</h2>
 
-        <div className="max-w-[800px] mx-auto my-5 px-3">
+        <div className="bg-white dark:bg-gray-800 border border-[#d8b6bd] dark:border-gray-700 rounded-xl p-6 shadow-sm mb-6">
           {stockItems.map((item) => (
-            <div key={item.label} className="flex items-center mb-[14px] gap-3">
-              <span className="w-[120px] text-[#2b2b2b] text-sm shrink-0">{item.label}</span>
-              <div className="flex-1 bg-[#f8e8ec] border border-[#d8b6bd] rounded-[6px] overflow-hidden">
+            <div key={item.label} className="flex items-center mb-4 gap-4 last:mb-0">
+              <span className="w-28 text-sm text-[#2b2b2b] dark:text-gray-300 font-medium shrink-0">
+                {item.label}
+              </span>
+              <div className="flex-1 bg-[#f8e8ec] dark:bg-gray-700 border border-[#d8b6bd] dark:border-gray-600 rounded-full overflow-hidden h-6">
                 <div
-                  className="h-[26px] bg-[#8b3a4a] text-white text-center text-sm leading-[26px] rounded-[6px]"
-                  style={{ width: `${item.pct}%` }}
-                >
-                  {item.pct}%
-                </div>
+  className={`h-6 bg-gradient-to-r from-[#8b3a4a] to-[#c89b3c] text-white text-center text-xs leading-6 rounded-full font-semibold transition-all duration-500 ${
+    item.pct === 80 ? 'w-[80%]' : item.pct === 60 ? 'w-[60%]' : 'w-[45%]'
+  }`}
+>
+  {item.pct}%
+</div>
               </div>
             </div>
           ))}
@@ -112,42 +139,49 @@ function Dashboard() {
         {/* ── Cart View ── */}
         <h2 className={h2Class}>Cart View</h2>
 
-        <section className={sectionClass}>
-          <div className="w-full overflow-x-auto max-w-[800px]">
-            <table className="w-full border-collapse bg-white min-w-[300px]">
-              <thead className="bg-[#8b3a4a] text-white">
+        <div className="bg-white dark:bg-gray-800 border border-[#d8b6bd] dark:border-gray-700 rounded-xl shadow-sm overflow-hidden mb-6">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse min-w-[300px]">
+              <thead className="bg-[#8b3a4a] dark:bg-gray-900 text-white">
                 <tr>
-                  <th className="p-3 border border-[#d8b6bd] text-center">Product</th>
-                  <th className="p-3 border border-[#d8b6bd] text-center">Quantity</th>
-                  <th className="p-3 border border-[#d8b6bd] text-center">Price</th>
+                  <th className="p-3 text-center text-sm font-semibold">Product</th>
+                  <th className="p-3 text-center text-sm font-semibold">Quantity</th>
+                  <th className="p-3 text-center text-sm font-semibold">Price</th>
                 </tr>
               </thead>
               <tbody>
                 {cartRows.map((row, i) => (
                   <tr
                     key={row.product}
-                    className={`${i % 2 === 0 ? 'bg-[#f8e8ec]' : 'bg-white'} hover:bg-[#f3d9df] transition-colors duration-150`}
+                    className={`${
+                      i % 2 === 0
+                        ? 'bg-[#f8e8ec] dark:bg-gray-800'
+                        : 'bg-white dark:bg-gray-750'
+                    } hover:bg-[#f3d9df] dark:hover:bg-gray-700 transition-colors duration-150`}
                   >
-                    <td className="p-3 border border-[#d8b6bd] text-center">{row.product}</td>
-                    <td className="p-3 border border-[#d8b6bd] text-center">{row.qty}</td>
-                    <td className="p-3 border border-[#d8b6bd] text-center">{row.price}</td>
+                    <td className="p-3 border-t border-[#d8b6bd] dark:border-gray-700 text-center text-sm text-[#2b2b2b] dark:text-gray-200">{row.product}</td>
+                    <td className="p-3 border-t border-[#d8b6bd] dark:border-gray-700 text-center text-sm text-[#2b2b2b] dark:text-gray-200">{row.qty}</td>
+                    <td className="p-3 border-t border-[#d8b6bd] dark:border-gray-700 text-center text-sm font-semibold text-[#8b3a4a] dark:text-[#c89b3c]">{row.price}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </section>
+        </div>
 
         {/* ── Search Products ── */}
         <h2 className={h2Class}>Search Products</h2>
 
-        <section className={sectionClass}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
           {/* Search by Category */}
           <div className={cardClass}>
             <h3 className={h3Class}>Search by Category</h3>
-            <label className="block mb-1.5 text-[#2b2b2b] text-sm">Select Category</label>
+            <label className="block mb-1.5 text-[#2b2b2b] dark:text-gray-300 text-sm text-left">
+              Select Category
+            </label>
             <select
+              id="category-select"
               value={categorySearch}
               onChange={e => setCategorySearch(e.target.value)}
               className={inputClass}
@@ -156,29 +190,41 @@ function Dashboard() {
               <option>Necklaces</option>
               <option>Bracelets</option>
             </select>
-            <button className={btnClass} onClick={searchByCategory}>Search</button>
+            <button id="category-search-btn" className={btnClass} onClick={searchByCategory}>
+              Search
+            </button>
             {categoryResult && (
-              <p className="mt-2 text-[#5c2d36] text-sm leading-relaxed">{categoryResult}</p>
+              <p className="mt-3 text-[#5c2d36] dark:text-rose-300 text-sm leading-relaxed bg-[#f8e8ec] dark:bg-gray-700 px-3 py-2 rounded-lg">
+                {categoryResult}
+              </p>
             )}
           </div>
 
           {/* Search by Price */}
           <div className={cardClass}>
             <h3 className={h3Class}>Search by Price</h3>
-            <label className="block mb-1.5 text-[#2b2b2b] text-sm">Enter Maximum Price</label>
+            <label className="block mb-1.5 text-[#2b2b2b] dark:text-gray-300 text-sm text-left">
+              Enter Maximum Price ($)
+            </label>
             <input
+              id="price-input"
               type="number"
               value={priceSearch}
               onChange={e => setPriceSearch(e.target.value)}
               className={inputClass}
+              placeholder="e.g. 250"
             />
-            <button className={btnClass} onClick={searchByPrice}>Search</button>
+            <button id="price-search-btn" className={btnClass} onClick={searchByPrice}>
+              Search
+            </button>
             {priceResult && (
-              <p className="mt-2 text-[#5c2d36] text-sm leading-relaxed">{priceResult}</p>
+              <p className="mt-3 text-[#5c2d36] dark:text-rose-300 text-sm leading-relaxed bg-[#f8e8ec] dark:bg-gray-700 px-3 py-2 rounded-lg">
+                {priceResult}
+              </p>
             )}
           </div>
 
-        </section>
+        </div>
 
       </main>
 

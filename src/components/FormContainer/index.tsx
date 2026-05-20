@@ -1,4 +1,4 @@
-// Reusable form wrapper card
+// Reusable form wrapper card — dark mode aware
 
 interface FormContainerProps {
   title: string
@@ -7,8 +7,10 @@ interface FormContainerProps {
 
 function FormContainer({ title, children }: FormContainerProps) {
   return (
-    <div className="w-[420px] max-w-[95vw] mx-auto my-8 bg-white border border-[#d8b6bd] p-5 rounded-[10px]">
-      <h2 className="text-center text-[#5c2d36] text-xl font-semibold mb-4">{title}</h2>
+    <div className="w-full max-w-[460px] mx-auto my-8 bg-white dark:bg-gray-800 border border-[#d8b6bd] dark:border-gray-700 p-6 rounded-2xl shadow-sm transition-colors duration-300">
+      <h2 className="text-center text-[#5c2d36] dark:text-rose-300 text-xl font-bold mb-5">
+        {title}
+      </h2>
       {children}
     </div>
   )
